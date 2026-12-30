@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dimensionnement LTE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<header>
+  
+  <details><summary>Fichier</summary><div><button data-action="nouveau">Nouveau › Projet LTE</button><button data-action="ouvrir">Ouvrir</button><button data-action="enregistrer">Enregistrer</button></div></details>
+  <details><summary>Carte</summary><div><button data-action="zone">Voir la zone</button><button data-action="pays">Voir tout le Sénégal</button></div></details>
+  <details><summary>Dimensionnement</summary><div><button data-action="calculer">Calculer</button></div></details>
+  <details><summary>Rapport</summary><div><button data-action="rapport">Imprimer / PDF</button></div></details>
+  <details><summary>Aide</summary><div><button data-action="aide">Mode d’emploi</button></div></details>
+</header>
+<div id="ruban"><button data-action="nouveau" title="Nouveau projet" aria-label="Nouveau projet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/></svg></button><button data-action="ouvrir" title="Ouvrir" aria-label="Ouvrir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg></button><button data-action="enregistrer" title="Enregistrer" aria-label="Enregistrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h12l2 2v14H5zM8 4v5h8V4"/></svg></button><i></i><button data-action="rectangle" title="Dessiner un rectangle" aria-label="Dessiner un rectangle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/></svg></button><button data-action="polygone" title="Dessiner un polygone" aria-label="Dessiner un polygone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 7-4 11H7L3 10z"/></svg></button><button data-action="zone" title="Voir la zone" aria-label="Voir la zone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button data-action="pays" title="Voir le Sénégal" aria-label="Voir le Sénégal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18"/></svg></button><i></i><button data-action="calculer" title="Calculer" aria-label="Calculer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 5l11 7-11 7z"/></svg></button><button data-action="rapport" title="Imprimer le rapport" aria-label="Imprimer le rapport"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V3h10v6M5 9h14v8H5zM8 14h8v7H8z"/></svg></button><i></i><select id="ville"><option value="">Aller à une ville…</option><option value="14.716,-17.467">Dakar</option><option value="14.79,-16.93">Thiès</option><option value="16.03,-16.50">Saint-Louis</option><option value="14.15,-16.07">Kaolack</option><option value="12.57,-16.27">Ziguinchor</option><option value="14.85,-15.88">Touba</option></select><input id="fichier" type="file" accept=".json" hidden></div>
+<div id="corps">
+  <aside>
+    <div class="titre">Réseau</div>
+    <div class="vue" id="reseau">
+      <label><input type="checkbox" data-couche="zones" checked> Zone d’étude</label>
+      <label><input type="checkbox" data-couche="sites" checked> Sites</label>
+    </div>
+    <div class="vue" id="parametres" hidden><label>Type de zone<select id="type"><option value="dense">Dense urbain</option><option value="urbain" selected>Urbain</option><option value="suburbain">Suburbain</option><option value="rural">Rural</option></select></label><label>Réutilisation des fréquences<select id="reutilisation"><option value="1">Facteur 1</option><option value="3">Facteur 3</option></select></label><label>Coût d’un site (millions FCFA)<input id="capex" type="number" value="60"></label><label>Exploitation par site et par an (millions FCFA)<input id="opex" type="number" value="8"></label><label>Surface (km²)<input id="surface" type="number" value="100"></label><label>Abonnés<input id="abonnes" type="number" value="50000"></label><label>Fréquence (MHz)<input id="frequence" type="number" value="1800"></label><label>Bande (MHz)<input id="bande" type="number" value="10"></label><label>Puissance du mobile (dBm)<input id="puissance" type="number" value="23"></label><label>Puissance de la station (dBm)<input id="station" type="number" value="46"></label><label>Hauteur antenne (m)<input id="hauteur" type="number" value="30"></label><label>Pénétration bâtiment (dB)<input id="penetration" type="number" value="15"></label><label>Marge de masquage (dB)<input id="masquage" type="number" value="8"></label><label>Marge d’interférence (dB)<input id="interference" type="number" value="2"></label><label>Débit par abonné (kbit/s)<input id="debit" type="number" value="40"></label></div>
+    <nav class="bas"><button data-vue="reseau" class="actif">Réseau</button><button data-vue="parametres">Paramètres</button></nav>
+    <div class="titre">Événements</div>
+    <div id="journal"><ul id="evenements"></ul></div>
+  </aside>
+  <main>
+    <div class="document">Carte : Mon projet</div>
+    <div id="carte"></div>
+    <div id="resultats"><nav id="onglets"><button data-onglet="synthese">Résultats</button><button data-onglet="bilan">Bilan de liaison</button><button data-onglet="schema">Schéma de liaison</button><button data-onglet="couverture">Couverture</button><button data-onglet="capacite">Capacité</button><button data-onglet="frequences">Fréquences</button><button data-onglet="qos">Qualité de service</button><button data-onglet="couts">Coûts</button><button data-onglet="graphiques">Graphiques</button></nav><div id="sortie">Dessinez une zone ou saisissez la surface, puis cliquez sur Calculer.</div></div>
+  </main>
+</div>
+<footer><span id="etat">Prêt</span><span id="position"></span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script src="carte.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="calcul.js"></script>
+<script src="atoll.js"></script>
+<script src="accueil.js"></script>
+<script src="rapport.js"></script>
+<script src="fenetre.js"></script>
+<script src="planif.js"></script>
+</body>
+</html>

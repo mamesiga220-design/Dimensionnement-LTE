@@ -1,0 +1,30 @@
+body { margin:0; height:100vh; display:flex; flex-direction:column; font:13px "Segoe UI",sans-serif; color:#14263d; background:#dfe6f0; }
+button { font:inherit; color:inherit; background:none; border:1px solid transparent; cursor:pointer; }
+button:hover { border-color:#5b8fd6; background:#dcebff; }
+header { display:flex; gap:18px; padding:5px 12px; background:#eaf1fb; }
+header details { position:relative; }
+summary { cursor:pointer; list-style:none; }
+details div { position:absolute; top:22px; left:0; z-index:2000; background:white; box-shadow:0 4px 12px #0003; }
+details div button { display:block; width:170px; text-align:left; padding:6px 10px; }
+#ruban { display:flex; flex-wrap:wrap; align-items:center; gap:2px; padding:3px 8px; background:#eaf1fb; border-bottom:1px solid #b7c6da; color:#0a4fa8; }
+#ruban i { width:1px; height:22px; background:#b7c6da; margin:0 6px; }
+#corps { flex:1; display:flex; min-height:0; gap:4px; padding:4px; }
+aside { width:250px; display:flex; flex-direction:column; background:white; border:1px solid #b7c6da; }
+.titre { padding:4px 8px; background:#c5d6ee; font-weight:600; }
+.vue { flex:1; overflow:auto; padding:8px; }
+.vue label { display:block; margin-bottom:8px; }
+.vue input[type=number] { display:block; width:100%; box-sizing:border-box; padding:4px; }
+nav { display:flex; background:#eaf1fb; }
+nav button.actif { background:white; font-weight:600; border-bottom:2px solid #0a4fa8; }
+#journal { height:28%; overflow:auto; }
+#journal ul { list-style:none; margin:0; padding:0; }
+#journal li { padding:3px 8px; border-bottom:1px solid #e3eaf4; }
+main { flex:1; display:flex; flex-direction:column; min-width:0; background:white; border:1px solid #b7c6da; }
+.document { padding:4px 12px; background:#eaf1fb; border-top:3px solid #0a4fa8; font-weight:600; }
+#carte { flex:1; min-height:0; }
+#resultats { height:185px; overflow:auto; border-top:4px solid #c5d6ee; }
+#sortie { padding:6px 10px; }
+table { width:100%; border-collapse:collapse; }
+td { padding:4px 8px; border-bottom:1px solid #d3deec; }
+footer { display:flex; justify-content:space-between; padding:3px 12px; background:#c5d6ee; }
+#resultats:has(img), #resultats:has(svg) { height:310px; }
